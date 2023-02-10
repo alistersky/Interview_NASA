@@ -13,10 +13,10 @@ import java.util.List;
 @RestController
 public class NasaController {
 
-    private final NasaService nasaService;
+    private final NasaNearEarthObject nasaNearEarthObject;
 
-    public NasaController(NasaService nasaService) {
-        this.nasaService = nasaService;
+    public NasaController(NasaNearEarthObject nasaNearEarthObject) {
+        this.nasaNearEarthObject = nasaNearEarthObject;
     }
 
     /**
@@ -26,7 +26,7 @@ public class NasaController {
     */
     @GetMapping("/asteroid")
     public Asteroid asteroid(@RequestParam(value = "id", defaultValue = "3709286") String id) throws IOException {
-        return nasaService.getNearEarthObject(id);
+        return nasaNearEarthObject.getNearEarthObject(id);
     }
 
     /**
@@ -38,7 +38,7 @@ public class NasaController {
      */
     @GetMapping("/asteroids")
     public List<Asteroid> asteroids(@RequestParam(value = "startDate", defaultValue = "2023-02-10") String startDate) throws IOException {
-        return nasaService.getNearEarthObjectList(startDate);
+        return nasaNearEarthObject.getNearEarthObjectList(startDate);
     }
 
     /**
@@ -50,7 +50,7 @@ public class NasaController {
      */
     @GetMapping("/collision")
     public boolean areWeGoingToDie(@RequestParam(value = "startDate", defaultValue = "2023-02-10") String startDate) throws IOException {
-        return nasaService.getNearEarthObjectList(startDate).stream().anyMatch(ast -> {
+        return nasaNearEarthObject.getNearEarthObjectList(startDate).stream().anyMatch(ast -> {
             if( ast.getImpactType().ordinal() >= ImpactType.LIFEKILLER.ordinal() ){
                 return true;
             }
@@ -61,7 +61,7 @@ public class NasaController {
 
     @GetMapping("/today")
     public List<Asteroid>  asteroid() throws IOException {
-        return nasaService.getNearEarthObjectListToday();
+        return nasaNearEarthObject.getNearEarthObjectListToday();
     }
 
 }

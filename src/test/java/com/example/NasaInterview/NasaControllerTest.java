@@ -10,7 +10,7 @@ import java.util.List;
 
 class NasaControllerTest {
 
-    private NasaService mock = Mockito.mock(NasaService.class);
+    private NasaNearEarthObject mock = Mockito.mock(NasaNearEarthObject.class);
     private NasaController nasaController = new NasaController(mock);
 
 
