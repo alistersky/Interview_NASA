@@ -38,11 +38,19 @@ public class NasaNearEarthObject implements NearEarthObject {
     }
 
     @Override
-    public List<Asteroid> getNearEarthObjectList(String startDate) throws IOException {
+    public Boolean IsDangerousObjectImpactLikely(String startDate) throws IOException {
 
         Response<NearEarthObjectFeed> response = nearEarthObjectService.feed(startDate,"", "false", "DEMO_KEY").execute();
 
-        return getAsteroidList(response);
+        var asteroidList =  getAsteroidList(response);
+
+        return asteroidList.stream().anyMatch(ast -> {
+            if( ast.getImpactType().ordinal() >= ImpactType.LIFEKILLER.ordinal() ){
+                return true;
+            }
+
+            return false;
+        });
     }
 
     private List<Asteroid> getAsteroidList(Response<NearEarthObjectFeed> response) {

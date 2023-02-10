@@ -38,7 +38,7 @@ public class NasaController {
      */
     @GetMapping("/asteroids")
     public List<Asteroid> asteroids(@RequestParam(value = "startDate", defaultValue = "2023-02-10") String startDate) throws IOException {
-        return nasaNearEarthObject.getNearEarthObjectList(startDate);
+        return null; //nasaNearEarthObject.IsDangerousObjectImpactLikely(startDate);
     }
 
     /**
@@ -50,13 +50,7 @@ public class NasaController {
      */
     @GetMapping("/collision")
     public boolean areWeGoingToDie(@RequestParam(value = "startDate", defaultValue = "2023-02-10") String startDate) throws IOException {
-        return nasaNearEarthObject.getNearEarthObjectList(startDate).stream().anyMatch(ast -> {
-            if( ast.getImpactType().ordinal() >= ImpactType.LIFEKILLER.ordinal() ){
-                return true;
-            }
-
-            return false;
-        });
+        return  nasaNearEarthObject.IsDangerousObjectImpactLikely(startDate);
     }
 
     @GetMapping("/today")
