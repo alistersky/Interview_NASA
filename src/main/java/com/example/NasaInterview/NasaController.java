@@ -28,7 +28,7 @@ public class NasaController {
     */
     @GetMapping("/asteroid")
     public Asteroid asteroid(@RequestParam(value = "id", defaultValue = "3709286") String id) throws IOException {
-        return null; //TODO
+        return this.nasaNearEarthObject.getNearEarthObject(id);
     }
 
     /**
@@ -39,7 +39,7 @@ public class NasaController {
      */
     @GetMapping("/today")
     public List<Asteroid> asteroidsToday() throws IOException {
-        return null; //TODO
+        return this.nasaNearEarthObject.getNearEarthObjectListToday();
     }
 
     /**
@@ -51,7 +51,7 @@ public class NasaController {
      */
     @GetMapping("/collision")
     public boolean areWeGoingToDie(@RequestParam(value = "startDate", defaultValue = "2023-02-10") String startDate) throws IOException {
-        return false; //TODO
+        return this.nasaNearEarthObject.IsDangerousObjectImpactLikely(startDate);
     }
 
 }
