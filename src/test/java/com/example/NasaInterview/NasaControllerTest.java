@@ -35,6 +35,16 @@ class NasaControllerTest {
     }
 
     @Test
+    void neoListToday() throws IOException {
+        Asteroid returnedAsteroid = new Asteroid() ;
+        Mockito.when(mock.getNearEarthObjectListToday()).thenReturn(Arrays.asList(returnedAsteroid));
+
+        List<Asteroid> asteroid = nasaController.asteroidsToday();
+
+        Assertions.assertEquals(asteroid,(Arrays.asList(returnedAsteroid)));
+    }
+
+    @Test
     void areWeGoingToDieReturnsTrue() throws IOException {
         Asteroid returnedAsteroid = new Asteroid() ;
         returnedAsteroid.setImpactType(ImpactType.PLANETKILLER);

@@ -60,7 +60,7 @@ public class NasaController {
     }
 
     @GetMapping("/today")
-    public List<Asteroid>  asteroid() throws IOException {
+    public List<Asteroid> asteroidsToday() throws IOException {
         return nasaNearEarthObject.getNearEarthObjectListToday();
     }
 
