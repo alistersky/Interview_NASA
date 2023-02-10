@@ -24,14 +24,26 @@ public class NasaService {
 
     public Asteroid getNearEarthObject(String id) throws IOException {
 
-        Response<NearEarthObject> response = nearEarthObjectService.nearEarthObject(id,"DEMO_KEY").execute();
+        Response<NearEarthObject> response = nearEarthObjectService.nearEarthObject(id, "DEMO_KEY").execute();
 
         return asteroidMapper.convert(response.body());
     }
 
-    public List<Asteroid> getNearEarthObjectList(String startDate) throws IOException{
+    public List<Asteroid> getNearEarthObjectListToday() throws IOException {
 
-        Response<NearEarthObjectFeed> response = nearEarthObjectService.feed(startDate,"false","DEMO_KEY").execute();
+        Response<NearEarthObjectFeed> response = nearEarthObjectService.feedToday("false", "DEMO_KEY").execute();
+
+        return response.body().getNearEarthObjects().values()
+                .stream()
+                .flatMap(Collection::stream)
+                .map(asteroidMapper::convert)
+                .collect(Collectors.toList());
+    }
+
+
+    public List<Asteroid> getNearEarthObjectList(String startDate) throws IOException {
+
+        Response<NearEarthObjectFeed> response = nearEarthObjectService.feed(startDate,"", "false", "DEMO_KEY").execute();
 
         return response.body().getNearEarthObjects().values()
                 .stream()

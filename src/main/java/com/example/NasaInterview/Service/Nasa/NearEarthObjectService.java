@@ -15,7 +15,7 @@ public interface NearEarthObjectService {
                                    @Query("detailed") String detailed,
                                    @Query("api_key") String apiKey);
 
-    // the default end date is 7 days after the start date
+    // when left off search the default end date is 7 days after the start date
     @GET("/rest/v1/feed")
     Call<NearEarthObjectFeed> feed(@Query("start_date") String startDate,
                                    @Query("detailed") String detailed,
@@ -23,5 +23,9 @@ public interface NearEarthObjectService {
 
     @GET("/rest/v1/neo/{id}")
     Call<NearEarthObject> nearEarthObject(@Path("id") String asteroidId, @Query("api_key") String apiKey);
+
+    @GET("/rest/v1/feed/today")
+    Call<NearEarthObjectFeed> feedToday(@Query("detailed") String detailed,
+                                   @Query("api_key") String apiKey);
 
 }
