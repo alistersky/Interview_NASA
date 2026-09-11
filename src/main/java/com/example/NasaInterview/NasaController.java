@@ -15,6 +15,7 @@ import java.util.List;
 @RestController
 public class NasaController {
 
+
     private final NasaNearEarthObject nasaNearEarthObject;
 
     public NasaController(NasaNearEarthObject nasaNearEarthObject) {
@@ -28,7 +29,7 @@ public class NasaController {
     */
     @GetMapping("/asteroid")
     public Asteroid asteroid(@RequestParam(value = "id", defaultValue = "3709286") String id) throws IOException {
-        return null; //TODO
+        return nasaNearEarthObject.getNearEarthObject(id);
     }
 
     /**
@@ -38,8 +39,8 @@ public class NasaController {
      * @throws IOException
      */
     @GetMapping("/today")
-    public List<Asteroid> asteroidsToday() throws IOException {
-        return null; //TODO
+    public List<Asteroid> asteroidsToday(@RequestParam(value = "detailed", defaultValue = "3709286") String detailed) throws IOException {
+        return nasaNearEarthObject.getNearEarthObjectListToday(detailed);
     }
 
     /**
